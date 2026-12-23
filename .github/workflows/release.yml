@@ -1,4 +1,5 @@
 # Push a tag such as v1.0.1 to build the app and publish a ready-to-run zip.
+# Write release-notes/v1.0.1.md first: it becomes the text of the release.
 name: Release
 on:
   push:
@@ -29,4 +30,4 @@ jobs:
         run: >
           gh release create ${{ github.ref_name }} AndroidMirror-windows-x64.zip
           --title "Android Mirror ${{ github.ref_name }}"
-          --notes "Tải AndroidMirror-windows-x64.zip, giải nén hết ra một thư mục rồi mở Android Mirror.exe. Không cần cài thêm gì trên máy tính."
+          --notes-file release-notes/${{ github.ref_name }}.md

@@ -67,4 +67,4 @@ npm start
 ```
 
 `npm test` chạy test giao thức, `npm run dist` đóng gói vào `release/win-unpacked`.
-Đẩy một tag dạng `v1.0.1` lên GitHub thì bản zip được tự đóng gói và đăng ở mục Releases.
+Viết ghi chú vào `release-notes/v1.0.1.md`, rồi đẩy tag `v1.0.1` lên GitHub thì bản zip được tự đóng gói và đăng ở mục Releases.
