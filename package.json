@@ -11,7 +11,7 @@
     "build": "node build.mjs",
     "start": "node build.mjs && electron .",
     "test": "node --test test/*.test.js",
-    "dist": "node build.mjs && electron-builder --win"
+    "dist": "node build.mjs && electron-builder --win --publish never"
   },
   "devDependencies": {
     "dockview-core": "^8.11.1",

@@ -5,23 +5,16 @@ Xem và điều khiển màn hình điện thoại Android trên Windows. Dùng 
 
 ![Android Mirror đang hiện hai máy cạnh nhau ở chế độ Chia ô](docs/screenshot.png)
 
-## Chạy
+## Tải về và dùng
 
-Cần Windows 64-bit và Node.js. App luôn dùng `adb` kèm theo trong `vendor/adb`
-(lấy từ platform-tools của Google), không cần cài thêm. Trên điện thoại phải bật **Gỡ lỗi USB**.
+**[Tải Android Mirror cho Windows 64-bit](https://github.com/fridaythe13th/scrcpy-UI-for-Windows/releases/latest/download/AndroidMirror-windows-x64.zip)**
 
-```powershell
-npm install
-node node_modules/electron/install.js   # tải Electron, nếu npm chặn script cài đặt
-npm start
-```
+1. Giải nén hết file zip ra một thư mục.
+2. Mở `Android Mirror.exe`. Nếu Windows cảnh báo SmartScreen (app chưa có chữ ký số): **More info → Run anyway**.
+3. Trên điện thoại, bật **Gỡ lỗi USB** trong Tùy chọn nhà phát triển rồi cắm cáp.
 
-`npm test` chạy test giao thức.
-
-## Đóng gói để gửi cho người khác
-
-`npm run dist` tạo thư mục `release/win-unpacked` (tắt app đang chạy từ đó trước).
-Nén cả thư mục thành zip rồi gửi; người nhận giải nén và mở `Android Mirror.exe`.
+Không cần cài thêm gì khác: `adb` và `scrcpy-server` đã có sẵn trong file zip.
+Riêng một số hãng điện thoại cần driver USB của hãng thì Windows mới nhận máy.
 
 ## Hướng dẫn sử dụng
 
@@ -60,3 +53,16 @@ Trong ảnh ở đầu trang, hai máy đang mở cạnh nhau ở chế độ **
 ## Chưa có
 
 Âm thanh, quay video, và ghép cặp Wi-Fi bằng mã. Với Wi-Fi, chạy `adb pair` hoặc `adb tcpip 5555` trước.
+
+## Dành cho người sửa mã nguồn
+
+Cần Node.js. `adb` nằm trong `vendor/adb`, lấy từ platform-tools của Google.
+
+```powershell
+npm install
+node node_modules/electron/install.js   # tải Electron, nếu npm chặn script cài đặt
+npm start
+```
+
+`npm test` chạy test giao thức, `npm run dist` đóng gói vào `release/win-unpacked`.
+Đẩy một tag dạng `v1.0.1` lên GitHub thì bản zip được tự đóng gói và đăng ở mục Releases.
