@@ -1,0 +1,17 @@
+﻿ANDROID MIRROR - xem và điều khiển điện thoại Android trên Windows (64-bit)
+
+1. Giải nén hết file zip ra một thư mục, rồi mở "Android Mirror.exe".
+   Nếu Windows cảnh báo SmartScreen (app chưa có chữ ký số): More info > Run anyway.
+
+2. Trên điện thoại: Cài đặt > Giới thiệu điện thoại, bấm 7 lần vào "Số bản dựng".
+   Vào Tùy chọn nhà phát triển, bật "Gỡ lỗi USB".
+
+3. Cắm cáp USB, bấm "Cho phép" khi điện thoại hỏi.
+   Bấm vào tên máy ở cột trái để xem màn hình.
+
+Không thấy máy? Dùng cáp truyền được dữ liệu, hoặc cài driver USB của hãng.
+
+Chuột phải: quay lại. Chuột giữa: màn hình chính. Ctrl+C / Ctrl+V: chép qua lại.
+Kéo tab sang cạnh để chia ô. Thả file .apk vào màn hình để cài.
+
+Muốn xóa thư mục mà Windows báo adb.exe đang được dùng: tắt adb.exe trong Task Manager.

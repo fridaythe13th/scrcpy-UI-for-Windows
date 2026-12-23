@@ -1,0 +1,62 @@
+{
+  "name": "android-mirror",
+  "productName": "Android Mirror",
+  "version": "1.0.0",
+  "description": "Mirror and control Android devices with dockable tabs and windows",
+  "author": "Android Mirror",
+  "private": true,
+  "type": "module",
+  "main": "dist/main.cjs",
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "node build.mjs && electron .",
+    "test": "node --test test/*.test.js",
+    "dist": "node build.mjs && electron-builder --win"
+  },
+  "devDependencies": {
+    "dockview-core": "^8.11.1",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2"
+  },
+  "build": {
+    "appId": "local.android-mirror",
+    "files": [
+      "dist/**",
+      "package.json",
+      "!node_modules"
+    ],
+    "extraResources": [
+      {
+        "from": "vendor/scrcpy-server",
+        "to": "scrcpy-server"
+      },
+      {
+        "from": "vendor/LICENSE-scrcpy",
+        "to": "LICENSE-scrcpy"
+      },
+      {
+        "from": "vendor/adb",
+        "to": "adb"
+      }
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "electronLanguages": [
+      "en-US",
+      "vi"
+    ],
+    "win": {
+      "target": [
+        "dir"
+      ]
+    },
+    "extraFiles": [
+      {
+        "from": "HUONG-DAN.txt",
+        "to": "HUONG-DAN.txt"
+      }
+    ]
+  }
+}

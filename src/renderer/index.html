@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:" />
+    <title>Android Mirror</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <aside id="sidebar">
+      <header>
+        <h1>Thiết bị <span id="count"></span></h1>
+        <button id="refresh" class="icon" title="Làm mới" data-icon="refresh"></button>
+      </header>
+      <div id="devices" role="list"></div>
+      <form id="wifi">
+        <label for="address">Thêm qua Wi-Fi</label>
+        <div class="row">
+          <input id="address" placeholder="192.168.1.5:5555" autocomplete="off" spellcheck="false" />
+          <button>Kết nối</button>
+        </div>
+      </form>
+      <details id="quality">
+        <summary>Chất lượng hình</summary>
+        <label>Cạnh dài tối đa
+          <select name="maxSize">
+            <option value="0">Gốc</option><option value="1920">1920</option><option value="1600">1600</option>
+            <option value="1280">1280</option><option value="1024">1024</option><option value="800">800</option>
+          </select>
+        </label>
+        <label>Bitrate
+          <select name="bitRate">
+            <option value="2">2 Mbps</option><option value="4">4 Mbps</option><option value="8">8 Mbps</option>
+            <option value="16">16 Mbps</option><option value="32">32 Mbps</option>
+          </select>
+        </label>
+        <label>FPS tối đa
+          <select name="maxFps">
+            <option>15</option><option>30</option><option>60</option><option>120</option>
+          </select>
+        </label>
+        <label class="check"><input type="checkbox" name="stayAwake" /> Giữ máy không ngủ khi cắm sạc</label>
+        <button id="apply" type="button">Áp dụng cho màn hình đang mở</button>
+      </details>
+    </aside>
+    <main>
+      <nav id="bar">
+        <span class="label">Bấm thiết bị sẽ mở</span>
+        <div id="mode" class="segmented" role="radiogroup" aria-label="Kiểu mở">
+          <button role="radio" data-mode="tab"><i data-icon="tab"></i>Tab</button>
+          <button role="radio" data-mode="split"><i data-icon="split"></i>Chia ô</button>
+          <button role="radio" data-mode="window"><i data-icon="window"></i>Cửa sổ</button>
+        </div>
+        <span class="spacer"></span>
+        <button id="tile" title="Hiện tất cả cùng lúc, mỗi thiết bị một ô"><i data-icon="grid"></i>Xếp lưới</button>
+        <button id="merge" title="Gom tất cả về một nhóm tab"><i data-icon="tab"></i>Gộp tab</button>
+      </nav>
+      <div id="dock"></div>
+    </main>
+    <div id="toast" role="status"></div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
