@@ -12,6 +12,6 @@
 Không thấy máy? Dùng cáp truyền được dữ liệu, hoặc cài driver USB của hãng.
 
 Chuột phải: quay lại. Chuột giữa: màn hình chính. Ctrl+C / Ctrl+V: chép qua lại.
-Kéo tab sang cạnh để chia ô. Thả file .apk vào màn hình để cài.
+Kéo tab sang cạnh để chia ô, kéo ra ngoài app thành cửa sổ mới, kéo về thanh tab để nhập. Thả file .apk vào màn hình để cài.
 
 Muốn xóa thư mục mà Windows báo adb.exe đang được dùng: tắt adb.exe trong Task Manager.

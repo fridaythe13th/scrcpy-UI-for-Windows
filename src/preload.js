@@ -7,6 +7,7 @@ contextBridge.exposeInMainWorld('mirror', {
   refresh: call('refresh'),
   connectWifi: call('connect-wifi'),
   disconnectWifi: call('disconnect-wifi'),
+  dropPoint: call('drop-point'),
   start: call('session-start'),
   stop: call('session-stop'),
   send: (id, message) => ipcRenderer.send('session-control', id, message),

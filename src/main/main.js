@@ -1,4 +1,4 @@
-import { BrowserWindow, Menu, app, clipboard, ipcMain, protocol, shell } from 'electron';
+import { BrowserWindow, Menu, app, clipboard, ipcMain, protocol, screen, shell } from 'electron';
 import fs from 'node:fs';
 import path from 'node:path';
 import { Adb, DeviceTracker } from './adb.js';
@@ -117,6 +117,16 @@ function registerIpc() {
     return target;
   }));
   handle('disconnect-wifi', attempt((serial) => adb.run(['disconnect', serial])));
+
+  // Where a dragged tab was let go, and whether that is over one of our windows.
+  handle('drop-point', () => {
+    const { x, y } = screen.getCursorScreenPoint();
+    const inside = BrowserWindow.getAllWindows().some((w) => {
+      const b = w.getBounds();
+      return w.isVisible() && !w.isMinimized() && x >= b.x && y >= b.y && x < b.x + b.width && y < b.y + b.height;
+    });
+    return { x, y, inside };
+  });
 
   handle('session-start', (id, serial, options) => {
     const emit = (event, data) => win?.webContents.send('session', id, event, data);

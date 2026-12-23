@@ -87,7 +87,8 @@ main { display: flex; flex-direction: column; flex: 1; min-width: 0; }
 .segmented button + button { border-left: 1px solid var(--line); }
 .segmented button[aria-checked=true] { background: var(--raised); color: var(--accent); }
 .segmented button:focus-visible { outline-offset: -2px; }
-#dock { flex: 1; min-height: 0; }
+#dock { position: relative; flex: 1; min-height: 0; }
+#dock.drop::after { content: ''; position: absolute; inset: 0; z-index: 10; background: rgb(76 195 138 / .22); pointer-events: none; }
 .watermark { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; padding: 20px; text-align: center; color: var(--dim); }
 .watermark svg { width: 44px; height: 44px; opacity: .6; }
 .watermark p { margin: 12px 0 4px; color: var(--text); font-size: 15px; }

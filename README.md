@@ -34,6 +34,8 @@ Trong ảnh ở đầu trang, hai máy đang mở cạnh nhau ở chế độ **
 - **Tab / Chia ô / Cửa sổ** trên thanh công cụ: chọn kiểu mở khi bấm vào thiết bị.
   Rê chuột lên thiết bị sẽ hiện ba nút để chọn kiểu khác cho riêng lần đó.
 - Kéo tab sang cạnh một ô để chia đôi, kéo vào giữa để gộp, như VS Code.
+- Kéo tab ra ngoài app thì thành cửa sổ mới. Kéo tab từ cửa sổ rời vào thanh tab của
+  cửa sổ chính (hoặc cửa sổ rời khác) thì nhập vào đó.
 - **Xếp lưới**: hiện tất cả cùng lúc. **Gộp tab**: gom hết về một nhóm, kể cả cửa sổ rời.
 - Đóng cửa sổ rời là ngừng mirror. Muốn giữ thì bấm nút “Đưa về cửa sổ chính”.
 - Đóng cửa sổ chính sẽ đóng cả các cửa sổ rời.

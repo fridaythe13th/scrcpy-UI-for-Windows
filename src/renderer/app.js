@@ -37,6 +37,8 @@ const dock = createDockview($('#dock'), {
   popoutUrl: '/popout.html',
   dropSizing: 'distribute', // equal sizes when splitting, like VS Code
   disableFloatingGroups: true,
+  // 'auto' picks pointer events on PCs with a touch screen, and those cannot leave the window.
+  dndStrategy: 'html5',
   createComponent: ({ id }) => {
     const view = new MirrorView(id, { getOptions, toast, onPopout: () => popout(id), onDock: () => dockBack(dock.getPanel(id)) });
     views.set(id, view);
@@ -89,7 +91,8 @@ function open(serial, mode = prefs.mode) {
   renderDevices();
 }
 
-async function popout(serial) {
+/** `at`: screen point the tab was dropped on; the new tab strip opens under it. */
+async function popout(serial, at) {
   const panel = dock.getPanel(serial);
   const { size } = views.get(serial);
   const ratio = size ? size.width / size.height : 9 / 18;
@@ -97,7 +100,9 @@ async function popout(serial) {
   const width = Math.round(Math.min((height - 36) * ratio + 40, screen.availWidth * 0.8));
   const n = dock.getPopouts().length;
   const opened = await dock.addPopoutGroup(panel, {
-    position: { left: window.screenX + 80 + n * 40, top: Math.max(20, window.screenY + 20 + n * 30), width, height },
+    position: at
+      ? { left: at.x - 60, top: Math.max(0, at.y - 48), width, height }
+      : { left: window.screenX + 80 + n * 40, top: Math.max(20, window.screenY + 20 + n * 30), width, height },
     // This load listener comes before dockview's, so ours is also first on beforeunload:
     // dockview then moves whatever is still inside back to the main window.
     onDidOpen: ({ window: w }) => w.addEventListener('load', () => {
@@ -122,6 +127,59 @@ function dockBack(panel) {
   const group = dock.panels.find(inGrid)?.group ?? dock.addGroup({ direction: 'right' });
   panel.api.moveTo({ group, position: 'center' });
 }
+
+/* Dragging tabs between windows. dockview handles drops on its own tab strips and
+   panes, in every window; what is missing is a drop outside all windows, and a drop
+   on the main window when it has no tab left. */
+
+let dragged = []; // panels being dragged
+
+function startDrag(panels, event) {
+  dragged = panels;
+  // The tab leaves its document when it is dropped elsewhere, and then gets no dragend.
+  event.target?.addEventListener('dragend', () => dropOutside(panels), { once: true });
+}
+dock.onWillDragPanel((e) => startDrag([e.panel], e.nativeEvent));
+dock.onWillDragGroup((e) => startDrag([...e.group.panels], e.nativeEvent));
+
+async function dropOutside(panels) {
+  dragged = [];
+  const at = await window.mirror.dropPoint();
+  const [first, ...rest] = panels.filter((p) => dock.getPanel(p.id) === p);
+  if (at.inside || !first) return;
+  const { location } = first.api;
+  const mates = location.type === 'popout'
+    && dock.panels.filter((p) => p.api.location.type === 'popout' && p.api.getWindow() === first.api.getWindow());
+  if (mates && mates.length === rest.length + 1) {
+    first.api.getWindow().moveTo(at.x - 60, Math.max(0, at.y - 48)); // it already has the window to itself
+    return;
+  }
+  await popout(first.id, at);
+  for (const p of rest) p.api.moveTo({ group: first.group, position: 'center' });
+}
+
+const dockBox = $('#dock');
+const acceptsAll = () => dragged.length > 0 && !dock.panels.some(inGrid);
+dockBox.addEventListener('dragover', (e) => {
+  if (!acceptsAll()) return;
+  e.preventDefault();
+  e.stopPropagation();
+  e.dataTransfer.dropEffect = 'move';
+  dockBox.classList.add('drop');
+}, { capture: true });
+dockBox.addEventListener('dragleave', (e) => {
+  if (!dockBox.contains(e.relatedTarget)) dockBox.classList.remove('drop');
+});
+dockBox.addEventListener('drop', (e) => {
+  dockBox.classList.remove('drop');
+  if (!acceptsAll()) return;
+  e.preventDefault();
+  e.stopPropagation();
+  const panels = dragged;
+  dragged = [];
+  panels.forEach(dockBack);
+  panels[0].api.setActive();
+}, { capture: true });
 
 /** Everything back into one group of tabs in the main window. */
 function merge() {
